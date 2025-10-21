@@ -93,9 +93,6 @@ def measureit(func, args=(), kwargs={}):
     p.start()
     p.join()
 
-    if len(com_obj) == 2:
-        return tuple(com_obj)
-
     # else
     raise com_obj[-1]
 
