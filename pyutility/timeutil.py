@@ -35,7 +35,8 @@ def li_worker(func, time, storage, *args, **kwargs):
         return value of function or TimeoutError
     """
     def signal_handler(signum, frame):
-        raise TimeoutError
+        """TODO: Implement this function"""
+        raise TimeoutError("Function execution exceeded time limit")
 
     signal.signal(signal.SIGALRM, signal_handler)
     signal.alarm(time)
