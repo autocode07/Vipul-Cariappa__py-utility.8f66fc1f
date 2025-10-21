@@ -15,18 +15,14 @@ def me_worker(func, storage, *args, **kwargs):
     Return:
         peak memory used during the execution of given function in bytes (`int`)
     """
-
     tm.start()
-    now_mem, peak_mem = tm.get_traced_memory()
-
-    value = func(*args, **kwargs)
-
-    new_mem, new_peak = tm.get_traced_memory()
-    tm.stop()
-
-    storage.append(new_peak - now_mem)
-
-    return new_peak - now_mem
+    try:
+        func(*args, **kwargs)
+        current, peak = tm.get_traced_memory()
+        storage.append(peak)
+        return peak
+    finally:
+        tm.stop()
 
 
 def li_worker(func, limit, storage, *args, **kwargs):
